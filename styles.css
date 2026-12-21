@@ -1,0 +1,205 @@
+/* Hosting Website Styles */
+
+:root{
+  --font-display: 'Dela Gothic One', sans-serif;
+  --font-heading: 'Familjen Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+
+  /* Natural color palette (Do not use directly)*/
+  --color-primary: #34601dff;
+  --color-primary-light: #96aa4dff;
+  --color-complementary: #624119ff;
+  --color-complementary-light: #cea962ff;
+  --color-neutral: #3E3E4Fff;
+  --color-neutral-light: #fafaffff;
+  --color-neutral-dark: #020210ff;
+
+  /* Standard color scheme (Light mode) */
+  --c-text: var(--color-neutral-dark);
+  --c-background: var(--color-neutral-light);
+  --c-primary: var(--color-primary);
+  --c-primary-dim: var(--color-primary-light);
+  --c-accent: var(--color-complementary);
+  --c-accent-dim: var(--color-complementary-light);
+  --c-flat: var(--color-neutral);
+  --c-link: var(--color-primary);
+  --c-link-hover: var(--color-primary-light);
+  --c-link-visited: var(--color-complementary);
+  --c-link-visited-hover: var(--color-complementary-light);
+
+  /* Dark mode scheme */
+  @media (prefers-color-scheme: dark) {
+    --c-text: var(--color-neutral-light);
+    --c-background: var(--color-neutral-dark);
+    --c-primary: var(--color-primary-light);
+    --c-primary-dim: var(--color-primary);
+    --c-accent: var(--color-complementary-light);
+    --c-accent-dim: var(--color-complementary);
+    --c-flat: var(--color-neutral);
+    --c-link: var(--color-primary-light);
+    --c-link-hover: var(--color-primary);
+    --c-link-visited: var(--color-complementary-light);
+    --c-link-visited-hover: var(--color-complementary);
+  }
+
+  /* Responsive background gradient */
+  --g-background: linear-gradient(
+    225deg,
+    var(--c-background) 0%, var(--c-flat) 100%
+    );
+
+  --g-primary: linear-gradient(
+    90deg,
+    var(--c-background) 0%, var(--c-primary) 12.5%, var(--c-background) 82.5%
+  );
+
+  --g-accent: linear-gradient(
+    90deg,
+    var(--c-background) 0%, var(--c-accent) 12.5%, var(--c-background) 82.5%
+  );
+}
+
+html {
+  font-family: var(--font-body);
+  color: var(--c-text);
+  background: var(--g-background);
+
+  width: 100vw;
+
+  *, **, ***, ****, ***** {
+    padding: 0;
+    margin: 0;
+  }
+}
+
+body {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content:space-between;
+}
+
+hgroup {
+  background-color: var(--c-background);
+  border: 0 solid var(--c-flat);
+  border-radius: 2vw;
+
+  width: calc(95% - 4vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  * {
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+}
+
+hgroup:has(h1)::after {
+  content: "";
+  display: block;
+  width: calc(100% - 4vw);
+  height: 0.1rem;
+  background-image: var(--g-accent);
+}
+
+hgroup:has(h2)::after,
+hgroup:has(h3)::after,
+hgroup:has(h4)::after,
+hgroup:has(h5)::after,
+hgroup:has(h6)::after {
+  content: "";
+  display: block;
+  width: calc(100% - 4vw);
+  height: 0.1rem;
+  background-image: var(--g-primary);
+}
+
+h1 {
+  font-family: var(--font-display);
+  letter-spacing: .125rem;
+}
+
+h2, h3, h4, h5, h6 {
+  color: var(--c-accent);
+  font-family: var(--font-heading);
+}
+
+button {
+  background-color: var(--c-primary);
+  color: var(--c-background);
+  border: var(--c-background) 0.1rem solid;
+  border-radius: 2vw;
+  padding: 0.5rem;
+
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: var(--c-primary-dim);
+  color: var(--c-primary);
+}
+
+button:active {
+  background-color: var(--c-primary);
+  color: var(--c-primary-dim);
+}
+
+a {
+  color: var(--c-link);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--c-link-hover);
+}
+
+a:visited {
+  color: var(--c-link-visited);
+}
+
+a:visited:hover {
+  color: var(--c-link-visited-hover);
+}
+
+::selection {
+  background-color: var(--c-accent);
+  color: var(--c-background);
+}
+
+/* Mobile styles */
+@media (max-width: 600px) {
+  html {
+    font-size: 0.85rem;
+  }
+
+  hgroup {
+    width: 100%;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-size: 1.25rem;
+  }
+}
+
+/* Desktop styles */
+@media (min-width: 1200px) {
+  html {
+    font-size: 1.5rem;
+  }
+
+  hgroup {
+    min-height: 15vh;
+  }
+}
+
+/* Large screen styles */
+@media (min-width: 2000px) {
+  html {
+    font-size: 2rem;
+  }
+}
